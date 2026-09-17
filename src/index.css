@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Brand + shape tokens. `ThemeProvider` rewrites these on <html> so the
+ * customizer repaints both Raditail components and app chrome at runtime.
+ * Values below are the shipped defaults (Violet / default radius, light mode).
+ */
+:root {
+  --brand-50: 245 243 255;
+  --brand-100: 237 233 254;
+  --brand-200: 221 214 254;
+  --brand-300: 196 181 253;
+  --brand-400: 167 139 250;
+  --brand-500: 139 92 246;
+  --brand-600: 124 58 237;
+  --brand-700: 109 40 217;
+  --brand-800: 91 33 182;
+  --brand-900: 76 29 149;
+  --brand-950: 46 16 101;
+
+  --rt-shadow: 15 23 42;
+}
+
+:root[data-theme='dark'],
+.dark {
+  --rt-shadow: 0 0 0;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand-600) / 0.25);
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Ambient wash behind the admin shell, tinted by the active brand. */
+  .brand-wash {
+    background-image:
+      radial-gradient(60rem 40rem at 12% -10%, rgb(var(--brand-600) / 0.16), transparent 60%),
+      radial-gradient(50rem 34rem at 105% 0%, rgb(var(--brand-400) / 0.14), transparent 55%);
+  }
+
+  .brand-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--rt-border) / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--rt-border) / 0.7) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+  }
+}
+
+/*
+ * Upstream workaround for raditail 0.2.1 (see docs/raditail-audit.md, API-11).
+ *
+ * Every item that renders a check indicator reserves its gutter with `pl-8`,
+ * while the indicator itself is absolutely positioned at `left-2` and is 1rem
+ * wide. But the per-size class (`px-2` / `px-3` / `px-3.5`) is merged *after*
+ * `pl-8`, and tailwind-merge resolves the conflict in favour of the later
+ * class — so `pl-8` never survives and padding-left ends up at 8–14px. The
+ * literal result is the tick sitting on top of the label. SelectItem has no
+ * `pl-8` at all, only `px-2`.
+ *
+ * This sits outside `@layer` so it is emitted after `@tailwind utilities` and
+ * therefore wins on equal specificity. It targets ARIA roles, which are a
+ * stable accessibility contract rather than an internal DOM shape.
+ */
+[role='option'],
+[role='menuitemradio'],
+[role='menuitemcheckbox'] {
+  padding-left: 2rem;
+}
