@@ -132,7 +132,6 @@ src/
   pages/           One file per route
   theme/           ThemeProvider/context, AuthProvider/context, ToastProvider/context
 docs/
-  raditail-audit.md    Production-readiness audit of raditail@0.2.1
   screenshots/         Images used in this README
 ```
 
@@ -142,10 +141,4 @@ docs/
 - Routing is a ~30-line hash router (`src/lib/use-hash-route.ts`) rather than a routing dependency —
   this is a showcase, not a production shell.
 - The production bundle is a single chunk (~668 kB, 184 kB gzip) because the gallery imports every
-  component; Radix primitives and `tailwind-merge` dominate. Split it with `import()` if you build on
-  this. Most of that cost is *install* weight rather than bundle weight — see `BND-01` in the audit.
-- **A `Button` inside a `<form>` is a submit button** (Raditail does not default `type`), and
-  **`isLoading` disables the button**. Both are documented, with fixes, in the audit below.
-- [`docs/raditail-audit.md`](docs/raditail-audit.md) — a production-readiness audit of `raditail@0.2.1`
-  with a priority-ordered, non-breaking remediation backlog. Findings are marked **verify in source**
-  where the package source was not available.
+  component; split routes with `import()` if you build on this template.
