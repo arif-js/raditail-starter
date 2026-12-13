@@ -4,7 +4,7 @@ An example admin dashboard built with [**raditail**](https://www.npmjs.com/packa
 accessible React component library on Radix UI and Tailwind CSS. Every interactive surface here is a
 Raditail component, and the whole panel is rebrandable at runtime from the Theming page.
 
-> **Live demo:** https://raditail-admin.vercel.app &nbsp;·&nbsp; **Library:** https://github.com/arif-js/Raditail-UI
+> **Live demo:** https://raditail-starter.arifcodes.com &nbsp;·&nbsp; **Library:** https://github.com/arif-js/raditail
 
 ![Dashboard](docs/screenshots/dashboard-light.jpg)
 
